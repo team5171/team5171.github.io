@@ -1,7 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&family=Roboto+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap');
-
 :root {
-    /* FRC Team 5171 Material Design 3 Tokens (DESIGN.md) */
+    /* FRC Team 5171 Material Design 3 Light Tokens (DESIGN.md) */
     --md-surface: #f6f6f6;
     --md-surface-dim: #dedede;
     --md-surface-bright: #ffffff;
@@ -18,6 +16,7 @@
     --md-outline-variant: #c2c8bf;
 
     --md-primary: #2a844a;
+    --md-primary-hover: #23703e;
     --md-on-primary: #ffffff;
     --md-primary-container: #a8f5bc;
     --md-on-primary-container: #00210d;
@@ -38,10 +37,12 @@
     --md-error-container: #ffdad6;
     --md-on-error-container: #410002;
 
-    /* Approved Team 5171 Accent Seeds */
-    --md-crimson: #b3261e;
-    --md-cobalt: #00639b;
-    --md-amber: #9a5b13;
+    --md-cobalt-container: #beeaf7;
+    --md-on-cobalt-container: #00639b;
+    --md-amber-container: #ffedd5;
+    --md-on-amber-container: #9a5b13;
+    --md-crimson-container: #ffdad6;
+    --md-on-crimson-container: #b3261e;
 
     /* Legacy Aliases for Subpages */
     --brand-bg: #212121;
@@ -59,6 +60,52 @@
     --text-muted: #8b949e;
 }
 
+html[data-theme="dark"] {
+    --md-surface: #121412;
+    --md-surface-dim: #0e100e;
+    --md-surface-bright: #363934;
+    --md-surface-container-lowest: #0c0e0c;
+    --md-surface-container-low: #1a1c19;
+    --md-surface-container: #1e211d;
+    --md-surface-container-high: #282b27;
+    --md-surface-container-highest: #333631;
+    --md-on-surface: #e2e3dd;
+    --md-on-surface-variant: #c2c8bf;
+    --md-inverse-surface: #e2e3dd;
+    --md-inverse-on-surface: #1a1c19;
+    --md-outline: #8c938a;
+    --md-outline-variant: #424942;
+
+    --md-primary: #8cd8a1;
+    --md-primary-hover: #75c68b;
+    --md-on-primary: #003919;
+    --md-primary-container: #0b5127;
+    --md-on-primary-container: #a8f5bc;
+    --md-inverse-primary: #2a844a;
+
+    --md-secondary: #b7ccb8;
+    --md-on-secondary: #223526;
+    --md-secondary-container: #394b3b;
+    --md-on-secondary-container: #d3e8d3;
+
+    --md-tertiary: #a2cedb;
+    --md-on-tertiary: #023641;
+    --md-tertiary-container: #214c57;
+    --md-on-tertiary-container: #beeaf7;
+
+    --md-error: #ffb4ab;
+    --md-on-error: #690005;
+    --md-error-container: #93000a;
+    --md-on-error-container: #ffdad6;
+
+    --md-cobalt-container: #004b78;
+    --md-on-cobalt-container: #cce5ff;
+    --md-amber-container: #4a2c08;
+    --md-on-amber-container: #ffdcb8;
+    --md-crimson-container: #680008;
+    --md-on-crimson-container: #ffdad6;
+}
+
 *,
 *::before,
 *::after {
@@ -72,6 +119,7 @@ body {
     margin: 0;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1, h2, h3, h4, h5, h6, .font-display {
@@ -100,7 +148,6 @@ h1, h2, h3, h4, h5, h6, .font-display {
     user-select: none;
 }
 
-/* M3 Tonal Card Interaction */
 .m3-card {
     background-color: var(--md-surface-container-low);
     border: 1px solid var(--md-outline-variant);

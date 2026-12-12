@@ -6,48 +6,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Team 5171 | Member Dashboard</title>
 
+    <script>
+        (function() {
+            try {
+                const saved = localStorage.getItem('team5171_theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+            } catch (_) {}
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&family=Roboto+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 
-<body class="bg-[#f6f6f6] text-[#1a1c19] min-h-screen">
+<body class="bg-[var(--md-surface)] text-[var(--md-on-surface)] min-h-screen">
 
     <!-- FULL PAGE APP OVERLAY -->
     <div id="appOverlay"
-        class="fixed inset-0 bg-[#1a1c19]/50 backdrop-blur-sm flex items-center justify-center z-[999] transition-opacity duration-200 overlay-hidden p-4">
+        class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[999] transition-opacity duration-200 overlay-hidden p-4">
 
         <div
-            class="bg-[#e4e4e4] text-[#1a1c19] rounded-[22px] max-w-lg w-full p-8 text-center relative border border-[#c2c8bf] max-h-[90dvh] overflow-y-auto">
+            class="bg-[var(--md-surface-container-high)] text-[var(--md-on-surface)] rounded-[22px] max-w-lg w-full p-8 text-center relative border border-[var(--md-outline-variant)] max-h-[90dvh] overflow-y-auto">
 
             <button onclick="hideOverlay()" aria-label="Close dialog"
-                class="absolute top-4 right-4 w-11 h-11 rounded-full flex items-center justify-center text-[#424942] hover:text-[#1a1c19] hover:bg-[#dddddd] transition">
+                class="absolute top-4 right-4 w-11 h-11 rounded-full flex items-center justify-center text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-highest)] transition">
                 <span class="material-symbols-outlined">close</span>
             </button>
 
             <div class="mb-5 flex justify-center">
-                <div class="w-14 h-14 bg-[#a8f5bc] text-[#00210d] rounded-[16px] flex items-center justify-center">
+                <div class="w-14 h-14 bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)] rounded-[16px] flex items-center justify-center">
                     <span class="material-symbols-outlined" style="font-size: 28px;">desktop_windows</span>
                 </div>
             </div>
 
-            <h2 class="text-[22px] font-bold leading-[28px] tracking-[-0.015em] mb-2 text-[#1a1c19]">
+            <h2 class="text-[22px] font-bold leading-[28px] tracking-[-0.015em] mb-2 text-[var(--md-on-surface)]">
                 Team 5171 Desktop App Available
             </h2>
 
-            <p class="text-[#424942] text-[14px] leading-[21px] mb-6">
+            <p class="text-[var(--md-on-surface-variant)] text-[14px] leading-[21px] mb-6">
                 The Team 5171 app is available for macOS and Windows.
                 Install it for a faster, native experience.
             </p>
 
             <div class="flex flex-wrap justify-center gap-3">
                 <a href="/downloads"
-                    class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#2a844a] text-white rounded-[12px] font-semibold text-[14px] hover:bg-[#23703e] transition">
+                    class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[var(--md-primary)] hover:bg-[var(--md-primary-hover)] text-[var(--md-on-primary)] rounded-[12px] font-semibold text-[14px] transition">
                     <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
                     <span>View Downloads</span>
                 </a>
 
                 <button onclick="hideOverlay()"
-                    class="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 bg-[#efefef] text-[#1a1c19] border border-[#c2c8bf] rounded-[12px] font-semibold text-[14px] hover:bg-[#dddddd] transition">
+                    class="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 bg-[var(--md-surface-container-low)] text-[var(--md-on-surface)] border border-[var(--md-outline-variant)] rounded-[12px] font-semibold text-[14px] hover:bg-[var(--md-surface-container-highest)] transition">
                     Continue to Site
                 </button>
             </div>
@@ -55,18 +68,19 @@
     </div>
 
     <!-- TOP HEADER -->
-    <header class="bg-[#efefef] border-b border-[#c2c8bf]">
-        <div class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between gap-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#e4e4e4] border border-[#c2c8bf]">
-                <span class="w-2 h-2 rounded-full bg-[#2a844a]"></span>
-                <span class="mono text-[12px] font-semibold text-[#1a1c19]">FRC 5171</span>
-            </div>
+    <header class="bg-[var(--md-surface-container-low)] border-b border-[var(--md-outline-variant)]">
+        <div class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-5 flex items-center justify-end gap-2">
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle color theme" title="Toggle Light/Dark Mode"
+                class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center bg-[var(--md-surface-container-high)] hover:bg-[var(--md-surface-container-highest)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] border border-[var(--md-outline-variant)] rounded-[12px] transition">
+                <span id="theme-toggle-icon" class="material-symbols-outlined" style="font-size: 20px;">dark_mode</span>
+            </button>
 
             <!-- Auth Bar Top-Right -->
             <div class="flex items-center gap-2">
                 <div id="auth-logged-out" class="flex items-center">
                     <button id="login-button" type="button" onclick="handleSignInClick()"
-                        class="min-h-[44px] cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-[#2a844a] hover:bg-[#23703e] text-[14px] font-semibold text-white rounded-[12px] transition">
+                        class="min-h-[44px] cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-[var(--md-primary)] hover:bg-[var(--md-primary-hover)] text-[14px] font-semibold text-[var(--md-on-primary)] rounded-[12px] transition">
                         <span class="material-symbols-outlined" style="font-size: 18px;">login</span>
                         <span>Sign In</span>
                     </button>
@@ -74,16 +88,16 @@
 
                 <div id="auth-logged-in" class="hidden flex items-center gap-2">
                     <div
-                        class="min-h-[44px] flex items-center gap-2.5 px-3.5 py-1.5 bg-[#e4e4e4] border border-[#c2c8bf] rounded-[12px]">
+                        class="min-h-[44px] flex items-center gap-2.5 px-3.5 py-1.5 bg-[var(--md-surface-container-high)] border border-[var(--md-outline-variant)] rounded-[12px]">
                         <div id="auth-avatar"
-                            class="w-7 h-7 rounded-full bg-[#a8f5bc] text-[#00210d] font-bold text-xs flex items-center justify-center">
+                            class="w-7 h-7 rounded-full bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)] font-bold text-xs flex items-center justify-center">
                             U
                         </div>
                         <span id="auth-user-display"
-                            class="text-[13px] font-semibold text-[#1a1c19] max-w-[140px] truncate">Member</span>
+                            class="text-[13px] font-semibold text-[var(--md-on-surface)] max-w-[140px] truncate">Member</span>
                     </div>
                     <button id="logout-button" type="button" title="Sign Out" aria-label="Sign Out"
-                        class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center bg-[#e4e4e4] hover:bg-[#ffdad6] text-[#424942] hover:text-[#ba1a1a] border border-[#c2c8bf] hover:border-[#ba1a1a]/40 rounded-[12px] transition">
+                        class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center bg-[var(--md-surface-container-high)] hover:bg-[var(--md-error-container)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-error)] border border-[var(--md-outline-variant)] rounded-[12px] transition">
                         <span class="material-symbols-outlined" style="font-size: 20px;">logout</span>
                     </button>
                 </div>
@@ -92,17 +106,17 @@
 
         <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-10 text-center">
             <img src="https://github.com/team5171.png" alt="Team 5171 Logo"
-                class="w-24 h-24 mx-auto rounded-full border-2 border-[#2a844a] bg-white mb-5">
+                class="w-24 h-24 mx-auto rounded-full border-2 border-[var(--md-primary)] bg-white mb-5">
 
-            <h1 class="text-[36px] font-bold leading-[44px] tracking-[-0.02em] text-[#1a1c19]">
-                Team <span class="text-[#2a844a]">5171</span>
+            <h1 class="text-[36px] font-bold leading-[44px] tracking-[-0.02em] text-[var(--md-on-surface)]">
+                Team <span class="text-[var(--md-primary)]">5171</span>
             </h1>
 
-            <p id="user-greeting" class="text-[#2a844a] text-[20px] font-semibold mt-2 hidden">
+            <p id="user-greeting" class="text-[var(--md-primary)] text-[20px] font-semibold mt-2 hidden">
                 Welcome, <span id="user-name"></span>!
             </p>
 
-            <p class="mono text-[13px] font-semibold text-[#424942] uppercase tracking-[0.06em] mt-2">
+            <p class="mono text-[13px] font-semibold text-[var(--md-on-surface-variant)] uppercase tracking-[0.06em] mt-2">
                 Member Dashboard
             </p>
         </div>
@@ -112,16 +126,16 @@
 
         <!-- Countdown Integration -->
         <section class="mb-10">
-            <iframe src="countdown.html" class="w-full h-[280px] border-none"
+            <iframe id="countdownFrame" src="countdown.html?v=3" class="w-full h-[280px] border-none"
                 title="Upcoming Events Countdown"></iframe>
         </section>
 
         <!-- Section Header -->
         <div class="flex items-center justify-between mb-4">
-            <h2 class="text-[22px] font-bold leading-[28px] tracking-[-0.015em] text-[#1a1c19]">
+            <h2 class="text-[22px] font-bold leading-[28px] tracking-[-0.015em] text-[var(--md-on-surface)]">
                 Team Tools &amp; Resources
             </h2>
-            <span class="mono text-[12px] font-semibold px-3 py-1 rounded-full bg-[#e4e4e4] text-[#424942] border border-[#c2c8bf]">
+            <span class="mono text-[12px] font-semibold px-3 py-1 rounded-full bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)] border border-[var(--md-outline-variant)]">
                 7 APPS
             </span>
         </div>
@@ -129,181 +143,208 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
 
             <a href="https://docs.team5171.com/" target="_blank" class="m3-card flex items-start p-6 group">
-                <div class="w-12 h-12 rounded-[12px] bg-[#beeaf7] text-[#00639b] flex items-center justify-center mr-4 shrink-0">
+                <div class="w-12 h-12 rounded-[12px] bg-[var(--md-cobalt-container)] text-[var(--md-on-cobalt-container)] flex items-center justify-center mr-4 shrink-0">
                     <span class="material-symbols-outlined">terminal</span>
                 </div>
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[var(--md-on-surface)]">
                             Documentation
                         </h3>
-                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#00639b] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                        <span class="material-symbols-outlined text-[var(--md-outline)] group-hover:text-[var(--md-on-cobalt-container)] transition-colors" style="font-size: 18px;">arrow_outward</span>
                     </div>
-                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Team 5171 documentation.</p>
+                    <p class="text-[14px] leading-[21px] text-[var(--md-on-surface-variant)] mt-1">Team 5171 documentation.</p>
                 </div>
             </a>
 
             <a href="https://docs.google.com/document/d/1Fsams-tIOZhHUrwUV1q8RYRz_24t8mEAg82eP7mos2c/edit?usp=sharing"
                 target="_blank" class="m3-card flex items-start p-6 group">
-                <div class="w-12 h-12 rounded-[12px] bg-[#a8f5bc] text-[#00210d] flex items-center justify-center mr-4 shrink-0">
+                <div class="w-12 h-12 rounded-[12px] bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)] flex items-center justify-center mr-4 shrink-0">
                     <span class="material-symbols-outlined">menu_book</span>
                 </div>
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[var(--md-on-surface)]">
                             Team Handbook
                         </h3>
-                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#2a844a] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                        <span class="material-symbols-outlined text-[var(--md-outline)] group-hover:text-[var(--md-primary)] transition-colors" style="font-size: 18px;">arrow_outward</span>
                     </div>
-                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Information, safety, and our team expectations.</p>
+                    <p class="text-[14px] leading-[21px] text-[var(--md-on-surface-variant)] mt-1">Information, safety, and our team expectations.</p>
                 </div>
             </a>
 
             <a href="https://www.firstinspires.org/resources/library/frc/season-materials?view=calendar" target="_blank"
                 class="m3-card flex items-start p-6 group">
-                <div class="w-12 h-12 rounded-[12px] bg-[#ffedd5] text-[#9a5b13] flex items-center justify-center mr-4 shrink-0">
+                <div class="w-12 h-12 rounded-[12px] bg-[var(--md-amber-container)] text-[var(--md-on-amber-container)] flex items-center justify-center mr-4 shrink-0">
                     <span class="material-symbols-outlined">layers</span>
                 </div>
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[var(--md-on-surface)]">
                             Season Materials
                         </h3>
-                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#9a5b13] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                        <span class="material-symbols-outlined text-[var(--md-outline)] group-hover:text-[var(--md-on-amber-container)] transition-colors" style="font-size: 18px;">arrow_outward</span>
                     </div>
-                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Kickoff docs, game manuals, and other info.</p>
+                    <p class="text-[14px] leading-[21px] text-[var(--md-on-surface-variant)] mt-1">Kickoff docs, game manuals, and other info.</p>
                 </div>
             </a>
 
             <a href="https://team5171.github.io/rsvp" target="_blank" class="m3-card flex items-start p-6 group">
-                <div class="w-12 h-12 rounded-[12px] bg-[#a8f5bc] text-[#2a844a] flex items-center justify-center mr-4 shrink-0">
+                <div class="w-12 h-12 rounded-[12px] bg-[var(--md-primary-container)] text-[var(--md-primary)] flex items-center justify-center mr-4 shrink-0">
                     <span class="material-symbols-outlined">event_available</span>
                 </div>
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[var(--md-on-surface)]">
                             Event RSVP
                         </h3>
-                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#2a844a] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                        <span class="material-symbols-outlined text-[var(--md-outline)] group-hover:text-[var(--md-primary)] transition-colors" style="font-size: 18px;">arrow_outward</span>
                     </div>
-                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Confirm your spot for upcoming build sessions.</p>
+                    <p class="text-[14px] leading-[21px] text-[var(--md-on-surface-variant)] mt-1">Confirm your spot for upcoming build sessions.</p>
                 </div>
             </a>
 
             <a href="https://team5171.github.io/checkin" target="_blank" class="m3-card flex items-start p-6 group">
-                <div class="w-12 h-12 rounded-[12px] bg-[#ffdad6] text-[#b3261e] flex items-center justify-center mr-4 shrink-0">
+                <div class="w-12 h-12 rounded-[12px] bg-[var(--md-crimson-container)] text-[var(--md-on-crimson-container)] flex items-center justify-center mr-4 shrink-0">
                     <span class="material-symbols-outlined">pin_drop</span>
                 </div>
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[var(--md-on-surface)]">
                             Check-In
                         </h3>
-                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#b3261e] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                        <span class="material-symbols-outlined text-[var(--md-outline)] group-hover:text-[var(--md-on-crimson-container)] transition-colors" style="font-size: 18px;">arrow_outward</span>
                     </div>
-                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Check-In for the Robotics computers.</p>
+                    <p class="text-[14px] leading-[21px] text-[var(--md-on-surface-variant)] mt-1">Check-In for the Robotics computers.</p>
                 </div>
             </a>
 
             <a href="https://accounts.team5171.com" target="_blank" class="m3-card flex items-start p-6 group">
-                <div class="w-12 h-12 rounded-[12px] bg-[#beeaf7] text-[#3a6470] flex items-center justify-center mr-4 shrink-0">
+                <div class="w-12 h-12 rounded-[12px] bg-[var(--md-tertiary-container)] text-[var(--md-on-tertiary-container)] flex items-center justify-center mr-4 shrink-0">
                     <span class="material-symbols-outlined">verified_user</span>
                 </div>
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[var(--md-on-surface)]">
                             Team Accounts Hub
                         </h3>
-                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#3a6470] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                        <span class="material-symbols-outlined text-[var(--md-outline)] group-hover:text-[var(--md-on-tertiary-container)] transition-colors" style="font-size: 18px;">arrow_outward</span>
                     </div>
-                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Manage single sign-on profile &amp; permissions.</p>
+                    <p class="text-[14px] leading-[21px] text-[var(--md-on-surface-variant)] mt-1">Manage single sign-on profile &amp; permissions.</p>
                 </div>
             </a>
 
             <a href="https://www.firstinspires.org/programs/youth-registration" target="_blank"
                 class="m3-card flex items-start p-6 group">
-                <div class="w-12 h-12 rounded-[12px] bg-[#d3e8d3] text-[#0e1f12] flex items-center justify-center mr-4 shrink-0">
+                <div class="w-12 h-12 rounded-[12px] bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)] flex items-center justify-center mr-4 shrink-0">
                     <span class="material-symbols-outlined">shield_person</span>
                 </div>
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[var(--md-on-surface)]">
                             Youth Registration
                         </h3>
-                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#506352] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                        <span class="material-symbols-outlined text-[var(--md-outline)] group-hover:text-[var(--md-on-secondary-container)] transition-colors" style="font-size: 18px;">arrow_outward</span>
                     </div>
-                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Complete your FIRST registration.</p>
+                    <p class="text-[14px] leading-[21px] text-[var(--md-on-surface-variant)] mt-1">Complete your FIRST registration.</p>
                 </div>
             </a>
 
         </div>
 
-        <div class="mt-14 pt-8 border-t border-[#c2c8bf]">
-            <h3 class="text-center text-[12px] font-semibold text-[#424942] tracking-[0.08em] uppercase mb-6">
+        <div class="mt-14 pt-8 border-t border-[var(--md-outline-variant)]">
+            <h3 class="text-center text-[12px] font-semibold text-[var(--md-on-surface-variant)] tracking-[0.08em] uppercase mb-6">
                 Other Notes
             </h3>
             <div class="flex flex-wrap justify-center gap-3">
                 <a href="http://team5171.com"
-                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[#efefef] border border-[#c2c8bf] text-[14px] font-medium text-[#1a1c19] hover:bg-[#e4e4e4] hover:border-[#727971] transition">Home</a>
+                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)] text-[14px] font-medium text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] hover:border-[var(--md-outline)] transition">Home</a>
                 <a href="https://www.firstinspires.org/"
-                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[#efefef] border border-[#c2c8bf] text-[14px] font-medium text-[#1a1c19] hover:bg-[#e4e4e4] hover:border-[#727971] transition">FIRST Robotics</a>
+                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)] text-[14px] font-medium text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] hover:border-[var(--md-outline)] transition">FIRST Robotics</a>
                 <a href="https://www.york.org/"
-                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[#efefef] border border-[#c2c8bf] text-[14px] font-medium text-[#1a1c19] hover:bg-[#e4e4e4] hover:border-[#727971] transition">York School</a>
+                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)] text-[14px] font-medium text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] hover:border-[var(--md-outline)] transition">York School</a>
                 <a href="https://drive.google.com/file/d/14ISSX4VzSgb4vgH6r-kA8THuxGXQBrBT/view?usp=sharing"
-                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[#efefef] border border-[#c2c8bf] text-[14px] font-medium text-[#1a1c19] hover:bg-[#e4e4e4] hover:border-[#727971] transition">Sponsor Info</a>
+                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)] text-[14px] font-medium text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] hover:border-[var(--md-outline)] transition">Sponsor Info</a>
                 <a href="https://www.york.org/giving/ways-to-give"
-                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[#a8f5bc] border border-[#2a844a]/30 text-[14px] font-semibold text-[#00210d] hover:bg-[#8cd8a1] transition">Donate</a>
+                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[var(--md-primary-container)] border border-[var(--md-primary)]/30 text-[14px] font-semibold text-[var(--md-on-primary-container)] hover:opacity-90 transition">Donate</a>
             </div>
         </div>
 
         <footer class="mt-12 py-8 text-center">
-            <div class="flex flex-wrap justify-center gap-4 mb-6 text-[13px] font-medium text-[#424942]">
+            <div class="flex flex-wrap justify-center gap-4 mb-6 text-[13px] font-medium text-[var(--md-on-surface-variant)]">
                 <a href="https://www.instagram.com/yorkrobotics/" target="_blank"
-                    class="hover:text-[#2a844a] transition-colors">Instagram</a>
-                <span class="text-[#c2c8bf]">•</span>
+                    class="hover:text-[var(--md-primary)] transition-colors">Instagram</a>
+                <span class="text-[var(--md-outline-variant)]">•</span>
                 <a href="https://www.tiktok.com/@yorkschoolrobotics" target="_blank"
-                    class="hover:text-[#2a844a] transition-colors">TikTok</a>
-                <span class="text-[#c2c8bf]">•</span>
+                    class="hover:text-[var(--md-primary)] transition-colors">TikTok</a>
+                <span class="text-[var(--md-outline-variant)]">•</span>
                 <a href="https://www.facebook.com/YorkRobotics/" target="_blank"
-                    class="hover:text-[#2a844a] transition-colors">Facebook</a>
-                <span class="text-[#c2c8bf]">•</span>
+                    class="hover:text-[var(--md-primary)] transition-colors">Facebook</a>
+                <span class="text-[var(--md-outline-variant)]">•</span>
                 <a href="https://www.youtube.com/@yorkrobotics" target="_blank"
-                    class="hover:text-[#2a844a] transition-colors">YouTube</a>
-                <span class="text-[#c2c8bf]">•</span>
+                    class="hover:text-[var(--md-primary)] transition-colors">YouTube</a>
+                <span class="text-[var(--md-outline-variant)]">•</span>
                 <a href="https://github.com/team5171" target="_blank"
-                    class="hover:text-[#2a844a] transition-colors">GitHub</a>
-                <span class="text-[#c2c8bf]">•</span>
+                    class="hover:text-[var(--md-primary)] transition-colors">GitHub</a>
+                <span class="text-[var(--md-outline-variant)]">•</span>
                 <a href="https://www.linkedin.com/in/team5171/" target="_blank"
-                    class="hover:text-[#2a844a] transition-colors">LinkedIn</a>
+                    class="hover:text-[var(--md-primary)] transition-colors">LinkedIn</a>
             </div>
-            <p class="mono text-[12px] text-[#424942] uppercase tracking-[0.04em]">
+            <p class="mono text-[12px] text-[var(--md-on-surface-variant)] uppercase tracking-[0.04em]">
                 Made by Veer Bajaj ~ © Team 5171 2026
             </p>
         </footer>
     </main>
 
     <!-- App Promo Toast -->
-    <div id="appToast" class="fixed bottom-6 right-6 bg-[#2f312e] text-[#f0f1ec] border border-[#727971]/40 px-5 py-4 rounded-[16px]
+    <div id="appToast" class="fixed bottom-6 right-6 bg-[var(--md-inverse-surface)] text-[var(--md-inverse-on-surface)] border border-[var(--md-outline)]/40 px-5 py-4 rounded-[16px]
             flex items-start gap-4 opacity-0 translate-y-4 pointer-events-none 
             transition-all duration-300 z-50 max-w-sm">
 
         <div class="flex-1">
             <p class="font-semibold text-[14px]">Team 5171 App Available</p>
-            <p class="text-[13px] text-[#c2c8bf] mt-1">
+            <p class="text-[13px] opacity-80 mt-1">
                 The Team 5171 app is available for macOS and Windows.
             </p>
-            <a href="/downloads" class="inline-block mt-2.5 text-[13px] font-semibold text-[#8cd8a1] hover:underline">
+            <a href="/downloads" class="inline-block mt-2.5 text-[13px] font-semibold text-[var(--md-inverse-primary)] hover:underline">
                 View Downloads →
             </a>
         </div>
 
-        <button onclick="hideToast()" aria-label="Dismiss" class="text-[#c2c8bf] hover:text-white p-1">
+        <button onclick="hideToast()" aria-label="Dismiss" class="opacity-70 hover:opacity-100 p-1">
             <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
         </button>
     </div>
 
     <script src="website/5171-auth-client.js"></script>
     <script>
+        // Theme toggle & sync with countdown iframe
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('theme-toggle-icon');
+            if (icon) {
+                icon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+            }
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            try {
+                localStorage.setItem('team5171_theme', theme);
+            } catch (_) {}
+            updateThemeIcon(theme);
+            const frame = document.getElementById('countdownFrame');
+            if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage({ type: 'team5171_theme', theme }, '*');
+            }
+        }
+
+        window.toggleTheme = function() {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        };
+
+        updateThemeIcon(document.documentElement.getAttribute('data-theme') || 'light');
+
         // Initialize 5171 Auth Client
         const urlParams = new URLSearchParams(window.location.search);
         const isAppEnvironment = Boolean(window.__IS_ELECTRON__ || urlParams.get('app') === 'true');
