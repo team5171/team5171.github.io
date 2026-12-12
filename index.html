@@ -290,9 +290,15 @@
                 <a href="https://www.linkedin.com/in/team5171/" target="_blank"
                     class="hover:text-[var(--md-primary)] transition-colors">LinkedIn</a>
             </div>
-            <p class="mono text-[12px] text-[var(--md-on-surface-variant)] uppercase tracking-[0.04em]">
-                Made by Veer Bajaj ~ © Team 5171 2026
-            </p>
+            <div class="relative inline-block group cursor-default" id="footer-credits">
+                <p class="mono text-[12px] text-[var(--md-on-surface-variant)] uppercase tracking-[0.04em] transition-colors group-hover:text-[var(--md-on-surface)]">
+                    Made by Veer Bajaj ~ © Team 5171 2026
+                </p>
+                <div id="site-version-tooltip" role="tooltip"
+                    class="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-3 py-1.5 rounded-[8px] bg-[var(--md-inverse-surface)] text-[var(--md-inverse-on-surface)] mono text-[11px] font-medium whitespace-nowrap opacity-0 translate-y-1.5 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-200 ease-out">
+                    Site version <span id="site-version-hash">65aa1bc</span>
+                </div>
+            </div>
         </footer>
     </main>
 
@@ -539,6 +545,36 @@
         if (!isApp) {
             setTimeout(window.showOverlay, 400);
         }
+
+        // Load latest site commit hash for footer hover tooltip
+        (async function loadSiteVersion() {
+            const hashEl = document.getElementById('site-version-hash');
+            const creditsEl = document.getElementById('footer-credits');
+            if (!hashEl) return;
+
+            const setVersion = (sha) => {
+                hashEl.textContent = sha;
+                if (creditsEl) creditsEl.title = `Site version ${sha}`;
+            };
+
+            try {
+                const cached = sessionStorage.getItem('team5171_site_commit');
+                if (cached) {
+                    setVersion(cached);
+                    return;
+                }
+                const res = await fetch('https://api.github.com/repos/team5171/team5171.github.io/commits/main', {
+                    headers: { 'Accept': 'application/vnd.github.v3+json' }
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && data.sha) {
+                    const shortSha = data.sha.slice(0, 7);
+                    sessionStorage.setItem('team5171_site_commit', shortSha);
+                    setVersion(shortSha);
+                }
+            } catch (_) {}
+        })();
     </script>
 
 </body>
