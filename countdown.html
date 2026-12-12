@@ -8,26 +8,17 @@
 
     <link rel="stylesheet" href="style.css">
     <style>
-        :root {
-            --bg-dark: var(--surface);
-            --glass-bg: var(--surface-glass);
-            --glass-border: var(--border);
-            --accent-primary: var(--brand-accent);
-            --accent-secondary: var(--brand-accent-secondary);
-            --text-main: var(--text-main);
-            --text-dim: var(--text-muted);
-        }
-
         body {
             margin: 0;
             font-family: 'Inter', sans-serif;
             background: transparent;
-            color: var(--text-main);
+            color: var(--md-on-surface);
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
+            padding: 8px;
         }
 
         .modal-overlay {
@@ -39,46 +30,60 @@
         }
 
         .countdown-modal {
-            width: 90%;
-            max-width: 520px;
-            padding: 40px;
-            border-radius: 20px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
+            width: 100%;
+            padding: 32px 24px;
+            border-radius: 16px;
+            background: var(--md-surface-container-low);
+            border: 1px solid var(--md-outline-variant);
             text-align: center;
             position: relative;
             cursor: pointer;
+            transition: background-color 0.18s ease, border-color 0.18s ease;
         }
 
-        .close-btn {
-            position: absolute;
-            top: 16px;
-            right: 20px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--text-dim);
+        .countdown-modal:hover {
+            background: var(--md-surface-container-high);
+            border-color: var(--md-outline);
         }
 
-        .close-btn:hover {
-            color: white;
-        }
-
-        .countdown-timer {
-            font-family: 'Outfit', sans-serif;
-            font-size: 3rem;
-            font-weight: 800;
-            margin: 20px 0;
-            color: var(--accent-primary);
+        .event-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            background: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
         }
 
         .countdown-label {
-            font-size: 1.1rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 28px;
+            letter-spacing: -0.015em;
+            color: var(--md-on-surface);
+        }
+
+        .countdown-timer {
+            font-family: 'Roboto Mono', monospace;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            margin: 16px 0 10px;
+            color: var(--md-primary);
+            letter-spacing: 0.02em;
         }
 
         .countdown-hint {
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            margin-top: 10px;
+            font-size: 13px;
+            color: var(--md-on-surface-variant);
+            margin-top: 8px;
         }
     </style>
 </head>
@@ -87,6 +92,10 @@
 
     <div class="modal-overlay" id="modal">
         <div class="countdown-modal" id="countdownCard">
+            <div class="event-chip">
+                <span class="material-symbols-outlined" style="font-size: 15px;">event</span>
+                <span>Next Event</span>
+            </div>
             <div class="countdown-label">Loading Calendar...</div>
             <div class="countdown-timer" id="timer"></div>
             <div class="countdown-hint" id="hint"></div>
@@ -224,7 +233,7 @@
 
         function showError() {
             document.querySelector(".countdown-label").innerHTML =
-                `Failed to load calendar.<br><a href="https://lu.ma/team5171" target="_blank" style="color:var(--accent-primary)">View on Luma →</a>`;
+                `Failed to load calendar.<br><a href="https://lu.ma/team5171" target="_blank" style="color:var(--md-primary)">View on Luma →</a>`;
         }
 
         window.addEventListener("DOMContentLoaded", fetchICalData);

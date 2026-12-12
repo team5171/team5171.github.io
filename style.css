@@ -1,21 +1,59 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Source+Code+Pro:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Outfit:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&family=Roboto+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap');
 
 :root {
-    /* Brand Theme Colors */
+    /* FRC Team 5171 Material Design 3 Tokens (DESIGN.md) */
+    --md-surface: #f6f6f6;
+    --md-surface-dim: #dedede;
+    --md-surface-bright: #ffffff;
+    --md-surface-container-lowest: #ffffff;
+    --md-surface-container-low: #efefef;
+    --md-surface-container: #eaeaea;
+    --md-surface-container-high: #e4e4e4;
+    --md-surface-container-highest: #dddddd;
+    --md-on-surface: #1a1c19;
+    --md-on-surface-variant: #424942;
+    --md-inverse-surface: #2f312e;
+    --md-inverse-on-surface: #f0f1ec;
+    --md-outline: #727971;
+    --md-outline-variant: #c2c8bf;
+
+    --md-primary: #2a844a;
+    --md-on-primary: #ffffff;
+    --md-primary-container: #a8f5bc;
+    --md-on-primary-container: #00210d;
+    --md-inverse-primary: #8cd8a1;
+
+    --md-secondary: #506352;
+    --md-on-secondary: #ffffff;
+    --md-secondary-container: #d3e8d3;
+    --md-on-secondary-container: #0e1f12;
+
+    --md-tertiary: #3a6470;
+    --md-on-tertiary: #ffffff;
+    --md-tertiary-container: #beeaf7;
+    --md-on-tertiary-container: #001f27;
+
+    --md-error: #ba1a1a;
+    --md-on-error: #ffffff;
+    --md-error-container: #ffdad6;
+    --md-on-error-container: #410002;
+
+    /* Approved Team 5171 Accent Seeds */
+    --md-crimson: #b3261e;
+    --md-cobalt: #00639b;
+    --md-amber: #9a5b13;
+
+    /* Legacy Aliases for Subpages */
     --brand-bg: #212121;
     --brand-slate: #37474f;
-    --brand-accent: #7db6b1;
-    --brand-accent-bright: #9ce2db;
-    --brand-accent-secondary: #5da099;
-
-    /* Theme Surfaces & Borders */
+    --brand-accent: #2a844a;
+    --brand-accent-bright: #8cd8a1;
+    --brand-accent-secondary: #506352;
     --bg-dark: #121416;
     --surface: #1a1c1e;
     --surface-elevated: #1e2124;
     --surface-glass: rgba(45, 49, 53, 0.7);
     --border: rgba(255, 255, 255, 0.1);
-
-    /* Text Colors */
     --text-main: #e6edf3;
     --text-dim: #94a3b8;
     --text-muted: #8b949e;
@@ -28,42 +66,52 @@
 }
 
 body {
-    font-family: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg-dark);
-    color: var(--text-main);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
     margin: 0;
     line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Typography Helpers */
-.code-font {
-    font-family: 'Source Code Pro', monospace;
+h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
 }
 
-.outfit-font {
-    font-family: 'Outfit', sans-serif;
+.mono, .code-font {
+    font-family: 'Roboto Mono', monospace;
+    letter-spacing: 0.02em;
 }
 
-.inter-font {
-    font-family: 'Inter', sans-serif;
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: 400;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    user-select: none;
 }
 
-.syne-font {
-    font-family: 'Syne', sans-serif;
+/* M3 Tonal Card Interaction */
+.m3-card {
+    background-color: var(--md-surface-container-low);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 16px;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
-/* Common Layout & Component Utilities */
-.hero-solid {
-    background-color: var(--surface);
-}
-
-.card-hover {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.card-hover:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+.m3-card:hover {
+    background-color: var(--md-surface-container-high);
+    border-color: var(--md-outline);
+    transform: translateY(-2px);
 }
 
 .overlay-hidden {
@@ -71,11 +119,10 @@ body {
     pointer-events: none;
 }
 
-/* Global Loader Animation */
 .loader {
-    border: 3px solid rgba(88, 166, 255, 0.1);
+    border: 3px solid var(--md-outline-variant);
     border-radius: 50%;
-    border-top-color: var(--brand-accent);
+    border-top-color: var(--md-primary);
     animation: spin 1s ease-in-out infinite;
 }
 

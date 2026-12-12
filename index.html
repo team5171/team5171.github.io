@@ -7,248 +7,303 @@
     <title>Team 5171 | Member Dashboard</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="text-gray-100">
+<body class="bg-[#f6f6f6] text-[#1a1c19] min-h-screen">
 
     <!-- FULL PAGE APP OVERLAY -->
     <div id="appOverlay"
-        class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-[999] transition-opacity duration-300 overlay-hidden">
+        class="fixed inset-0 bg-[#1a1c19]/50 backdrop-blur-sm flex items-center justify-center z-[999] transition-opacity duration-200 overlay-hidden p-4">
 
         <div
-            class="bg-[#1a1c1e] text-white rounded-2xl shadow-2xl max-w-lg w-full mx-6 p-10 text-center relative border border-gray-800">
+            class="bg-[#e4e4e4] text-[#1a1c19] rounded-[22px] max-w-lg w-full p-8 text-center relative border border-[#c2c8bf] max-h-[90dvh] overflow-y-auto">
 
-            <button onclick="hideOverlay()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 transition">
-                ✕
+            <button onclick="hideOverlay()" aria-label="Close dialog"
+                class="absolute top-4 right-4 w-11 h-11 rounded-full flex items-center justify-center text-[#424942] hover:text-[#1a1c19] hover:bg-[#dddddd] transition">
+                <span class="material-symbols-outlined">close</span>
             </button>
 
-            <div class="mb-6 flex justify-center">
-                <div class="p-4 bg-[#7db6b1]/10 rounded-full">
-                    <i data-lucide="monitor" class="w-10 h-10 text-[#7db6b1]"></i>
+            <div class="mb-5 flex justify-center">
+                <div class="w-14 h-14 bg-[#a8f5bc] text-[#00210d] rounded-[16px] flex items-center justify-center">
+                    <span class="material-symbols-outlined" style="font-size: 28px;">desktop_windows</span>
                 </div>
             </div>
 
-            <h2 class="text-2xl font-bold mb-3">
+            <h2 class="text-[22px] font-bold leading-[28px] tracking-[-0.015em] mb-2 text-[#1a1c19]">
                 Team 5171 Desktop App Available
             </h2>
 
-            <p class="text-gray-400 text-sm mb-6">
+            <p class="text-[#424942] text-[14px] leading-[21px] mb-6">
                 The Team 5171 app is available for macOS and Windows.
                 Install it for a faster, native experience.
             </p>
 
-            <div class="flex justify-center gap-4">
+            <div class="flex flex-wrap justify-center gap-3">
                 <a href="/downloads"
-                    class="px-6 py-3 bg-[#7db6b1] text-white rounded-lg font-semibold hover:opacity-90 transition">
-                    View Downloads
+                    class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#2a844a] text-white rounded-[12px] font-semibold text-[14px] hover:bg-[#23703e] transition">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                    <span>View Downloads</span>
                 </a>
 
                 <button onclick="hideOverlay()"
-                    class="px-6 py-3 bg-gray-800 text-gray-300 rounded-lg font-semibold hover:bg-gray-700 transition">
+                    class="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 bg-[#efefef] text-[#1a1c19] border border-[#c2c8bf] rounded-[12px] font-semibold text-[14px] hover:bg-[#dddddd] transition">
                     Continue to Site
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- NORMAL SITE CONTENT -->
-    <header class="hero-solid text-white py-16 px-6 relative overflow-hidden shadow-2xl border-b border-gray-800">
-        <!-- Auth Bar Top-Right -->
-        <div class="absolute top-6 right-6 z-20 flex items-center gap-3">
-            <div id="auth-logged-out" class="flex items-center">
-                <button id="login-button" type="button" onclick="handleSignInClick()"
-                    class="cursor-pointer flex items-center gap-2 px-4 py-2 bg-[#1a1c1e]/80 hover:bg-[#1a1c1e] text-sm text-gray-200 border border-gray-700/80 hover:border-[#7db6b1] rounded-xl backdrop-blur transition shadow-md group">
-                    <i data-lucide="log-in" class="w-4 h-4 text-[#7db6b1] group-hover:scale-110 transition-transform"></i>
-                    <span>Sign In</span>
-                </button>
+    <!-- TOP HEADER -->
+    <header class="bg-[#efefef] border-b border-[#c2c8bf]">
+        <div class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between gap-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#e4e4e4] border border-[#c2c8bf]">
+                <span class="w-2 h-2 rounded-full bg-[#2a844a]"></span>
+                <span class="mono text-[12px] font-semibold text-[#1a1c19]">FRC 5171</span>
             </div>
 
-            <div id="auth-logged-in" class="hidden flex items-center gap-3">
-                <div class="flex items-center gap-2.5 px-3.5 py-1.5 bg-[#1a1c1e]/80 border border-gray-700 rounded-xl backdrop-blur">
-                    <div id="auth-avatar"
-                        class="w-7 h-7 rounded-full bg-[#7db6b1]/20 text-[#7db6b1] font-bold text-xs flex items-center justify-center border border-[#7db6b1]/40">
-                        U
-                    </div>
-                    <span id="auth-user-display" class="text-xs font-semibold text-gray-200 max-w-[120px] truncate">Member</span>
+            <!-- Auth Bar Top-Right -->
+            <div class="flex items-center gap-2">
+                <div id="auth-logged-out" class="flex items-center">
+                    <button id="login-button" type="button" onclick="handleSignInClick()"
+                        class="min-h-[44px] cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-[#2a844a] hover:bg-[#23703e] text-[14px] font-semibold text-white rounded-[12px] transition">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">login</span>
+                        <span>Sign In</span>
+                    </button>
                 </div>
-                <button id="logout-button" type="button" title="Sign Out"
-                    class="p-2 bg-[#1a1c1e]/80 hover:bg-red-500/10 hover:border-red-500/40 text-gray-400 hover:text-red-400 border border-gray-700 rounded-xl transition">
-                    <i data-lucide="log-out" class="w-4 h-4"></i>
-                </button>
+
+                <div id="auth-logged-in" class="hidden flex items-center gap-2">
+                    <div
+                        class="min-h-[44px] flex items-center gap-2.5 px-3.5 py-1.5 bg-[#e4e4e4] border border-[#c2c8bf] rounded-[12px]">
+                        <div id="auth-avatar"
+                            class="w-7 h-7 rounded-full bg-[#a8f5bc] text-[#00210d] font-bold text-xs flex items-center justify-center">
+                            U
+                        </div>
+                        <span id="auth-user-display"
+                            class="text-[13px] font-semibold text-[#1a1c19] max-w-[140px] truncate">Member</span>
+                    </div>
+                    <button id="logout-button" type="button" title="Sign Out" aria-label="Sign Out"
+                        class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center bg-[#e4e4e4] hover:bg-[#ffdad6] text-[#424942] hover:text-[#ba1a1a] border border-[#c2c8bf] hover:border-[#ba1a1a]/40 rounded-[12px] transition">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">logout</span>
+                    </button>
+                </div>
             </div>
         </div>
 
-        <div class="max-w-5xl mx-auto text-center relative z-10">
+        <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-10 text-center">
             <img src="https://github.com/team5171.png" alt="Team 5171 Logo"
-                class="w-28 h-28 mx-auto rounded-full border-4 border-[#7db6b1] bg-white shadow-xl mb-6">
+                class="w-24 h-24 mx-auto rounded-full border-2 border-[#2a844a] bg-white mb-5">
 
-            <h1 class="text-5xl font-light tracking-tight mb-2 uppercase">
-                Team <span class="font-bold text-[#7db6b1]">5171</span>
+            <h1 class="text-[36px] font-bold leading-[44px] tracking-[-0.02em] text-[#1a1c19]">
+                Team <span class="text-[#2a844a]">5171</span>
             </h1>
-            <p id="user-greeting" class="text-[#7db6b1] text-2xl font-bold mb-2 hidden">
+
+            <p id="user-greeting" class="text-[#2a844a] text-[20px] font-semibold mt-2 hidden">
                 Welcome, <span id="user-name"></span>!
             </p>
-            <p class="text-gray-400 text-sm md:text-base code-font tracking-widest uppercase mb-4">
+
+            <p class="mono text-[13px] font-semibold text-[#424942] uppercase tracking-[0.06em] mt-2">
                 Member Dashboard
             </p>
-            <div class="h-1 w-24 bg-[#7db6b1] mx-auto rounded-full"></div>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto py-12 px-6">
+    <main class="max-w-[1120px] mx-auto py-8 px-4 sm:px-6">
 
         <!-- Countdown Integration -->
-        <div class="mb-12">
-            <iframe src="countdown.html" class="w-full h-[400px] border-none rounded-2xl shadow-lg"
+        <section class="mb-10">
+            <iframe src="countdown.html" class="w-full h-[280px] border-none"
                 title="Upcoming Events Countdown"></iframe>
+        </section>
+
+        <!-- Section Header -->
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-[22px] font-bold leading-[28px] tracking-[-0.015em] text-[#1a1c19]">
+                Team Tools &amp; Resources
+            </h2>
+            <span class="mono text-[12px] font-semibold px-3 py-1 rounded-full bg-[#e4e4e4] text-[#424942] border border-[#c2c8bf]">
+                7 APPS
+            </span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
 
-            <a href="https://docs.team5171.com/" target="_blank"
-                class="card-hover flex items-start p-6 bg-[#1a1c1e] border-l-4 border-blue-500 rounded-xl shadow-lg group">
-                <div class="p-3 bg-blue-900/20 rounded-lg mr-5 group-hover:bg-blue-500 transition-colors">
-                    <i data-lucide="terminal" class="w-7 h-7 text-blue-400 group-hover:text-white"></i>
+            <a href="https://docs.team5171.com/" target="_blank" class="m3-card flex items-start p-6 group">
+                <div class="w-12 h-12 rounded-[12px] bg-[#beeaf7] text-[#00639b] flex items-center justify-center mr-4 shrink-0">
+                    <span class="material-symbols-outlined">terminal</span>
                 </div>
-                <div>
-                    <h2 class="font-bold text-lg text-gray-100">Documentation</h2>
-                    <p class="text-sm text-gray-400 mt-1">Team 5171 documentation.</p>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                            Documentation
+                        </h3>
+                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#00639b] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                    </div>
+                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Team 5171 documentation.</p>
                 </div>
             </a>
 
             <a href="https://docs.google.com/document/d/1Fsams-tIOZhHUrwUV1q8RYRz_24t8mEAg82eP7mos2c/edit?usp=sharing"
-                target="_blank"
-                class="card-hover flex items-start p-6 bg-[#1a1c1e] border-l-4 border-[#7db6b1] rounded-xl shadow-lg group">
-                <div class="p-3 bg-[#7db6b1]/20 rounded-lg mr-5 group-hover:bg-[#7db6b1] transition-colors">
-                    <i data-lucide="book-open" class="w-7 h-7 text-[#7db6b1] group-hover:text-white"></i>
+                target="_blank" class="m3-card flex items-start p-6 group">
+                <div class="w-12 h-12 rounded-[12px] bg-[#a8f5bc] text-[#00210d] flex items-center justify-center mr-4 shrink-0">
+                    <span class="material-symbols-outlined">menu_book</span>
                 </div>
-                <div>
-                    <h2 class="font-bold text-lg text-gray-100">Team Handbook</h2>
-                    <p class="text-sm text-gray-400 mt-1">Information, safety, and our team expectations.</p>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                            Team Handbook
+                        </h3>
+                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#2a844a] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                    </div>
+                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Information, safety, and our team expectations.</p>
                 </div>
             </a>
 
             <a href="https://www.firstinspires.org/resources/library/frc/season-materials?view=calendar" target="_blank"
-                class="card-hover flex items-start p-6 bg-[#1a1c1e] border-l-4 border-orange-500 rounded-xl shadow-lg group">
-                <div class="p-3 bg-orange-900/20 rounded-lg mr-5 group-hover:bg-orange-500 transition-colors">
-                    <i data-lucide="layers" class="w-7 h-7 text-orange-400 group-hover:text-white"></i>
+                class="m3-card flex items-start p-6 group">
+                <div class="w-12 h-12 rounded-[12px] bg-[#ffedd5] text-[#9a5b13] flex items-center justify-center mr-4 shrink-0">
+                    <span class="material-symbols-outlined">layers</span>
                 </div>
-                <div>
-                    <h2 class="font-bold text-lg text-gray-100">Season Materials</h2>
-                    <p class="text-sm text-gray-400 mt-1">Kickoff docs, game manuals, and other info.</p>
-                </div>
-            </a>
-
-            <a href="https://team5171.github.io/rsvp" target="_blank"
-                class="card-hover flex items-start p-6 bg-[#1a1c1e] border-l-4 border-green-500 rounded-xl shadow-lg group">
-                <div class="p-3 bg-green-900/20 rounded-lg mr-5 group-hover:bg-green-500 transition-colors">
-                    <i data-lucide="calendar-check" class="w-7 h-7 text-green-400 group-hover:text-white"></i>
-                </div>
-                <div>
-                    <h2 class="font-bold text-lg text-gray-100">Event RSVP</h2>
-                    <p class="text-sm text-gray-400 mt-1">Confirm your spot for upcoming build sessions.</p>
-                    <p class="text-sm text-gray-400 mt-1">This link takes you to the next one.</p>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                            Season Materials
+                        </h3>
+                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#9a5b13] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                    </div>
+                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Kickoff docs, game manuals, and other info.</p>
                 </div>
             </a>
 
-            <a href="https://team5171.github.io/checkin" target="_blank"
-                class="card-hover flex items-start p-6 bg-[#1a1c1e] border-l-4 border-red-500 rounded-xl shadow-lg group">
-                <div class="p-3 bg-red-900/20 rounded-lg mr-5 group-hover:bg-red-500 transition-colors">
-                    <i data-lucide="map-pin" class="w-7 h-7 text-red-400 group-hover:text-white"></i>
+            <a href="https://team5171.github.io/rsvp" target="_blank" class="m3-card flex items-start p-6 group">
+                <div class="w-12 h-12 rounded-[12px] bg-[#a8f5bc] text-[#2a844a] flex items-center justify-center mr-4 shrink-0">
+                    <span class="material-symbols-outlined">event_available</span>
                 </div>
-                <div>
-                    <h2 class="font-bold text-lg text-gray-100">Check-In</h2>
-                    <p class="text-sm text-gray-400 mt-1">Check-In for the Robotics computers</p>
-
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                            Event RSVP
+                        </h3>
+                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#2a844a] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                    </div>
+                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Confirm your spot for upcoming build sessions.</p>
                 </div>
             </a>
 
-            <a href="https://accounts.team5171.com" target="_blank"
-                class="card-hover flex items-start p-6 bg-[#1a1c1e] border-l-4 border-cyan-500 rounded-xl shadow-lg group">
-                <div class="p-3 bg-cyan-900/20 rounded-lg mr-5 group-hover:bg-cyan-500 transition-colors">
-                    <i data-lucide="user-check" class="w-7 h-7 text-cyan-400 group-hover:text-white"></i>
+            <a href="https://team5171.github.io/checkin" target="_blank" class="m3-card flex items-start p-6 group">
+                <div class="w-12 h-12 rounded-[12px] bg-[#ffdad6] text-[#b3261e] flex items-center justify-center mr-4 shrink-0">
+                    <span class="material-symbols-outlined">pin_drop</span>
                 </div>
-                <div>
-                    <h2 class="font-bold text-lg text-gray-100">Team Accounts Hub</h2>
-                    <p class="text-sm text-gray-400 mt-1">Manage single sign-on profile & permissions.</p>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                            Check-In
+                        </h3>
+                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#b3261e] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                    </div>
+                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Check-In for the Robotics computers.</p>
+                </div>
+            </a>
+
+            <a href="https://accounts.team5171.com" target="_blank" class="m3-card flex items-start p-6 group">
+                <div class="w-12 h-12 rounded-[12px] bg-[#beeaf7] text-[#3a6470] flex items-center justify-center mr-4 shrink-0">
+                    <span class="material-symbols-outlined">verified_user</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                            Team Accounts Hub
+                        </h3>
+                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#3a6470] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                    </div>
+                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Manage single sign-on profile &amp; permissions.</p>
                 </div>
             </a>
 
             <a href="https://www.firstinspires.org/programs/youth-registration" target="_blank"
-                class="card-hover flex items-start p-6 bg-[#1a1c1e] border-l-4 border-purple-500 rounded-xl shadow-lg group">
-                <div class="p-3 bg-purple-900/20 rounded-lg mr-5 group-hover:bg-purple-500 transition-colors">
-                    <i data-lucide="shield-check" class="w-7 h-7 text-purple-400 group-hover:text-white"></i>
+                class="m3-card flex items-start p-6 group">
+                <div class="w-12 h-12 rounded-[12px] bg-[#d3e8d3] text-[#0e1f12] flex items-center justify-center mr-4 shrink-0">
+                    <span class="material-symbols-outlined">shield_person</span>
                 </div>
-                <div>
-                    <h2 class="font-bold text-lg text-gray-100">Youth Registration</h2>
-                    <p class="text-sm text-gray-400 mt-1">Complete your FIRST registration.</p>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-semibold text-[16px] leading-[22px] tracking-[-0.01em] text-[#1a1c19]">
+                            Youth Registration
+                        </h3>
+                        <span class="material-symbols-outlined text-[#727971] group-hover:text-[#506352] transition-colors" style="font-size: 18px;">arrow_outward</span>
+                    </div>
+                    <p class="text-[14px] leading-[21px] text-[#424942] mt-1">Complete your FIRST registration.</p>
                 </div>
             </a>
 
         </div>
 
-        <div class="mt-20 pt-10 border-t border-gray-800">
-            <h3 class="text-center text-xs font-bold text-gray-400 tracking-[0.3em] uppercase mb-10">Other Notes</h3>
-            <div class="flex flex-wrap justify-center gap-6 md:gap-12">
+        <div class="mt-14 pt-8 border-t border-[#c2c8bf]">
+            <h3 class="text-center text-[12px] font-semibold text-[#424942] tracking-[0.08em] uppercase mb-6">
+                Other Notes
+            </h3>
+            <div class="flex flex-wrap justify-center gap-3">
                 <a href="http://team5171.com"
-                    class="text-sm font-medium text-gray-400 hover:text-[#7db6b1] transition-colors">Home</a>
+                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[#efefef] border border-[#c2c8bf] text-[14px] font-medium text-[#1a1c19] hover:bg-[#e4e4e4] hover:border-[#727971] transition">Home</a>
                 <a href="https://www.firstinspires.org/"
-                    class="text-sm font-medium text-gray-400 hover:text-[#7db6b1] transition-colors">FIRST Robotics</a>
+                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[#efefef] border border-[#c2c8bf] text-[14px] font-medium text-[#1a1c19] hover:bg-[#e4e4e4] hover:border-[#727971] transition">FIRST Robotics</a>
                 <a href="https://www.york.org/"
-                    class="text-sm font-medium text-gray-400 hover:text-[#7db6b1] transition-colors">York School</a>
+                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[#efefef] border border-[#c2c8bf] text-[14px] font-medium text-[#1a1c19] hover:bg-[#e4e4e4] hover:border-[#727971] transition">York School</a>
                 <a href="https://drive.google.com/file/d/14ISSX4VzSgb4vgH6r-kA8THuxGXQBrBT/view?usp=sharing"
-                    class="text-sm font-medium text-gray-400 hover:text-[#7db6b1] transition-colors">Sponsor Info</a>
+                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[#efefef] border border-[#c2c8bf] text-[14px] font-medium text-[#1a1c19] hover:bg-[#e4e4e4] hover:border-[#727971] transition">Sponsor Info</a>
                 <a href="https://www.york.org/giving/ways-to-give"
-                    class="text-sm font-medium text-gray-400 hover:text-[#7db6b1] transition-colors font-bold">Donate</a>
+                    class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-[#a8f5bc] border border-[#2a844a]/30 text-[14px] font-semibold text-[#00210d] hover:bg-[#8cd8a1] transition">Donate</a>
             </div>
         </div>
 
-        <footer class="mt-16 py-8 text-center">
-            <div class="flex justify-center gap-6 mb-8 text-gray-400">
+        <footer class="mt-12 py-8 text-center">
+            <div class="flex flex-wrap justify-center gap-4 mb-6 text-[13px] font-medium text-[#424942]">
                 <a href="https://www.instagram.com/yorkrobotics/" target="_blank"
-                    class="hover:text-pink-600 transition-colors"><i data-lucide="instagram"></i></a>
+                    class="hover:text-[#2a844a] transition-colors">Instagram</a>
+                <span class="text-[#c2c8bf]">•</span>
                 <a href="https://www.tiktok.com/@yorkschoolrobotics" target="_blank"
-                    class="hover:text-black transition-colors"><i data-lucide="video"></i></a>
+                    class="hover:text-[#2a844a] transition-colors">TikTok</a>
+                <span class="text-[#c2c8bf]">•</span>
                 <a href="https://www.facebook.com/YorkRobotics/" target="_blank"
-                    class="hover:text-blue-600 transition-colors"><i data-lucide="facebook"></i></a>
+                    class="hover:text-[#2a844a] transition-colors">Facebook</a>
+                <span class="text-[#c2c8bf]">•</span>
                 <a href="https://www.youtube.com/@yorkrobotics" target="_blank"
-                    class="hover:text-red-600 transition-colors"><i data-lucide="youtube"></i></a>
-                <a href="https://github.com/team5171" target="_blank" class="hover:text-gray-900 transition-colors"><i
-                        data-lucide="github"></i></a>
+                    class="hover:text-[#2a844a] transition-colors">YouTube</a>
+                <span class="text-[#c2c8bf]">•</span>
+                <a href="https://github.com/team5171" target="_blank"
+                    class="hover:text-[#2a844a] transition-colors">GitHub</a>
+                <span class="text-[#c2c8bf]">•</span>
                 <a href="https://www.linkedin.com/in/team5171/" target="_blank"
-                    class="hover:text-blue-700 transition-colors"><i data-lucide="linkedin"></i></a>
+                    class="hover:text-[#2a844a] transition-colors">LinkedIn</a>
             </div>
-            <p class="text-[10px] code-font text-gray-400 uppercase tracking-widest">
+            <p class="mono text-[12px] text-[#424942] uppercase tracking-[0.04em]">
                 Made by Veer Bajaj ~ © Team 5171 2026
             </p>
         </footer>
     </main>
+
     <!-- App Promo Toast -->
-    <div id="appToast" class="fixed bottom-6 right-6 bg-gray-900 text-white px-6 py-4 rounded-xl shadow-2xl 
+    <div id="appToast" class="fixed bottom-6 right-6 bg-[#2f312e] text-[#f0f1ec] border border-[#727971]/40 px-5 py-4 rounded-[16px]
             flex items-start gap-4 opacity-0 translate-y-4 pointer-events-none 
             transition-all duration-300 z-50 max-w-sm">
 
         <div class="flex-1">
-            <p class="font-semibold text-sm">Team 5171 App Available!</p>
-            <p class="text-xs text-gray-300 mt-1">
+            <p class="font-semibold text-[14px]">Team 5171 App Available</p>
+            <p class="text-[13px] text-[#c2c8bf] mt-1">
                 The Team 5171 app is available for macOS and Windows.
             </p>
-            <a href="/downloads" class="inline-block mt-3 text-xs font-bold text-[#7db6b1] hover:underline">
+            <a href="/downloads" class="inline-block mt-2.5 text-[13px] font-semibold text-[#8cd8a1] hover:underline">
                 View Downloads →
             </a>
         </div>
 
-        <button onclick="hideToast()" class="text-gray-400 hover:text-white">
-            ✕
+        <button onclick="hideToast()" aria-label="Dismiss" class="text-[#c2c8bf] hover:text-white p-1">
+            <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
         </button>
     </div>
+
     <script src="website/5171-auth-client.js"></script>
     <script>
-        lucide.createIcons();
-
         // Initialize 5171 Auth Client
         const urlParams = new URLSearchParams(window.location.search);
         const isAppEnvironment = Boolean(window.__IS_ELECTRON__ || urlParams.get('app') === 'true');
@@ -423,13 +478,20 @@
 
         updateAuthUI();
 
-        // Overlay handling
+        // Overlay & toast handling
         window.showOverlay = function() {
             document.getElementById("appOverlay")?.classList.remove("overlay-hidden");
         };
 
         window.hideOverlay = function() {
             document.getElementById("appOverlay")?.classList.add("overlay-hidden");
+        };
+
+        window.hideToast = function() {
+            const toast = document.getElementById("appToast");
+            if (toast) {
+                toast.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+            }
         };
 
         const isApp = urlParams.get("app") === "true";
