@@ -95,6 +95,8 @@
                         </div>
                         <span id="auth-user-display"
                             class="text-[13px] font-semibold text-[var(--md-on-surface)] max-w-[140px] truncate">Member</span>
+                        <span id="auth-role-badge"
+                            class="hidden mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)] uppercase"></span>
                     </div>
                     <button id="logout-button" type="button" title="Sign Out" aria-label="Sign Out"
                         class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center bg-[var(--md-surface-container-high)] hover:bg-[var(--md-error-container)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-error)] border border-[var(--md-outline-variant)] rounded-[12px] transition">
@@ -417,27 +419,28 @@
 
                 // Cache session in auth client so UI updates
                 if (data.access_token || customToken) {
-                    auth._saveSession({
-                        access_token: data.access_token || customToken,
-                        token_type: data.token_type || 'Bearer',
-                        expires_at: Date.now() + (data.expires_in || 3600) * 1000,
-                        user_id: data.user_id,
-                        app_id: data.app_id || 'app',
-                        user_name: data.user_name || data.name || '',
-                        user_email: data.user_email || data.email || ''
+                    const session = auth._buildSessionFromResponse({
+                        ...data,
+                        access_token: data.access_token || customToken
                     });
+                    auth._saveSession(session);
                     updateAuthUI();
                 }
 
                 // 3. Return so Electron knows to refresh and render the logged-in dashboard
                 return true;
-            }
+            },
+            refresh: () => auth.refreshSession().then((session) => {
+                updateAuthUI();
+                return session;
+            })
         };
 
         // Elements
         const loggedOutEl = document.getElementById('auth-logged-out');
         const loggedInEl = document.getElementById('auth-logged-in');
         const userDisplayEl = document.getElementById('auth-user-display');
+        const roleBadgeEl = document.getElementById('auth-role-badge');
         const avatarEl = document.getElementById('auth-avatar');
         const loginBtn = document.getElementById('login-button');
         const logoutBtn = document.getElementById('logout-button');
@@ -453,6 +456,17 @@
                 if (userDisplayEl) userDisplayEl.textContent = displayName;
                 if (avatarEl) avatarEl.textContent = displayName.charAt(0).toUpperCase();
 
+                if (roleBadgeEl) {
+                    const primaryRole = user?.roles?.[0];
+                    if (primaryRole) {
+                        roleBadgeEl.textContent = primaryRole;
+                        roleBadgeEl.title = user.roles.join(', ');
+                        roleBadgeEl.classList.remove('hidden');
+                    } else {
+                        roleBadgeEl.classList.add('hidden');
+                    }
+                }
+
                 if (greetingEl && nameEl) {
                     nameEl.textContent = displayName;
                     greetingEl.classList.remove('hidden');
@@ -460,10 +474,12 @@
             } else {
                 if (loggedOutEl) loggedOutEl.classList.remove('hidden');
                 if (loggedInEl) loggedInEl.classList.add('hidden');
+                if (roleBadgeEl) roleBadgeEl.classList.add('hidden');
             }
         }
 
-        // Handle OAuth callback on the landing page if ?code= is present
+        // Handle OAuth callback on the landing page if ?code= is present,
+        // otherwise silently refresh JWT & live roles on every page load/refresh.
         if (urlParams.has('code')) {
             auth.handleCallback()
                 .then(() => {
@@ -476,6 +492,10 @@
                 .catch((err) => {
                     console.error('OAuth Callback exchange failed:', err);
                 });
+        } else if (auth.isAuthenticated()) {
+            auth.refreshSession().then(() => {
+                updateAuthUI();
+            });
         }
 
         // Expose trigger directly to window for inline onclick & app wrapper

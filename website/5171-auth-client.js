@@ -54,7 +54,36 @@ class Team5171Client {
             userId: session.user_id,
             appId: session.app_id,
             name: session.user_name || session.name || session.displayName || '',
-            email: session.user_email || session.email || ''
+            email: session.user_email || session.email || '',
+            roles: Array.isArray(session.roles) ? session.roles : []
+        };
+    }
+
+    _buildSessionFromResponse(data, prevSession = {}) {
+        let payload = {};
+        if (data.access_token) {
+            try {
+                const payloadPart = data.access_token.split('.')[1];
+                if (payloadPart) {
+                    const base64 = payloadPart.replace(/-/g, '+').replace(/_/g, '/');
+                    payload = JSON.parse(atob(base64));
+                }
+            } catch (_) {}
+        }
+
+        const roles = Array.isArray(data.roles)
+            ? data.roles
+            : (Array.isArray(payload.roles) ? payload.roles : (prevSession.roles || []));
+
+        return {
+            access_token: data.access_token || prevSession.access_token,
+            token_type: data.token_type || prevSession.token_type || 'Bearer',
+            expires_at: Date.now() + (data.expires_in || 2592000) * 1000,
+            user_id: data.user_id || payload.sub || prevSession.user_id,
+            app_id: data.app_id || payload.app_id || prevSession.app_id || this.clientId,
+            user_name: data.user_name || data.name || payload.name || payload.user_name || prevSession.user_name || '',
+            user_email: data.user_email || data.email || payload.email || payload.user_email || prevSession.user_email || '',
+            roles
         };
     }
 
@@ -113,30 +142,47 @@ class Team5171Client {
         }
 
         const data = await res.json();
-        const session = {
-            access_token: data.access_token,
-            token_type: data.token_type || 'Bearer',
-            expires_at: Date.now() + (data.expires_in || 3600) * 1000,
-            user_id: data.user_id,
-            app_id: data.app_id || this.clientId,
-            user_name: data.user_name || data.name || '',
-            user_email: data.user_email || data.email || ''
-        };
-
-        if (!session.user_name && data.access_token) {
-            try {
-                const payloadPart = data.access_token.split('.')[1];
-                if (payloadPart) {
-                    const payload = JSON.parse(atob(payloadPart));
-                    session.user_name = payload.name || payload.user_name || '';
-                    session.user_email = payload.email || payload.user_email || '';
-                    if (!session.user_id && payload.sub) session.user_id = payload.sub;
-                }
-            } catch (_) {}
-        }
-
+        const session = this._buildSessionFromResponse(data);
         this._saveSession(session);
         return session;
+    }
+
+    /**
+     * Silently refresh the local JWT and live user roles via /oauth/refresh
+     * @returns {Promise<Object|null>} Updated session, or null if not authenticated / revoked
+     */
+    async refreshSession() {
+        const prevSession = this.getSession();
+        const token = prevSession?.access_token;
+        if (!token) return null;
+
+        try {
+            const res = await fetch(`${this.accountsUrl}/oauth/refresh`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ token })
+            });
+
+            if (res.status === 401 || res.status === 403) {
+                this.logout();
+                return null;
+            }
+
+            if (!res.ok) {
+                return prevSession;
+            }
+
+            const data = await res.json();
+            const updated = this._buildSessionFromResponse(data, prevSession);
+            this._saveSession(updated);
+            return updated;
+        } catch (err) {
+            console.warn('[Team5171Auth] Silent refresh failed:', err);
+            return prevSession;
+        }
     }
 
     async loadUserData() {
